@@ -1,0 +1,19 @@
+package aspect;
+
+import org.aspectj.lang.ProceedingJoinPoint;
+import org.aspectj.lang.annotation.Around;
+import org.aspectj.lang.annotation.Aspect;
+
+import java.util.logging.Logger;
+
+@Aspect
+public class LoggingAspect {
+    private final Logger logger = Logger.getLogger("Logger");
+
+    @Around("execution(* service.OrderService.*(..))")
+    public void log(ProceedingJoinPoint joinPoint) throws Throwable {
+        logger.info("До выполнения");
+        Object result = joinPoint.proceed();
+        logger.info("После выполнения");
+    }
+}
