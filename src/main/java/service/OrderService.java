@@ -1,5 +1,6 @@
 package service;
 
+import annotation.Auditable;
 import model.Order;
 import org.springframework.stereotype.Service;
 import repository.OrderRepository;
@@ -14,7 +15,12 @@ public class OrderService {
         this.repository = repository;
     }
 
+    @Auditable
     public String addOrder(Order order) {
+        if (order.getId() <= 0) {
+            throw new IllegalArgumentException();
+        }
+
         return repository.save(order);
     }
 

@@ -6,8 +6,15 @@ public class Main {
     public static void main(String[] args) {
         var context = new AnnotationConfigApplicationContext(ApplicationConfig.class);
         var service = context.getBean(OrderService.class);
-        System.out.println(service.addOrder(new Order(1, "Chibuk")));
-        System.out.println(service.addOrder(new Order(2, "Puchkov")));
+
+        service.addOrder(new Order(1, "Chibuk"));
+
+        try {
+            System.out.println(service.addOrder(new Order(-999999999, "Puchkov")));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
         System.out.println(service.getOrderHistory());
     }
 }

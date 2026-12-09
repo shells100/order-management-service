@@ -1,3 +1,4 @@
+import aspect.AuditAspect;
 import aspect.LoggingAspect;
 import aspect.OrderModificationAspect;
 import org.springframework.context.annotation.Bean;
@@ -17,5 +18,10 @@ public class ApplicationConfig {
     @Bean
     public OrderModificationAspect modificationAspect() {
         return new OrderModificationAspect();
+    }
+
+    @Bean
+    public AuditAspect auditAspect() {
+        return new AuditAspect();
     }
 }
