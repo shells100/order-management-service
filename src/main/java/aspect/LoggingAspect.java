@@ -11,9 +11,11 @@ public class LoggingAspect {
     private final Logger logger = Logger.getLogger("Logger");
 
     @Around("execution(* service.OrderService.*(..))")
-    public void log(ProceedingJoinPoint joinPoint) throws Throwable {
+    public Object log(ProceedingJoinPoint joinPoint) throws Throwable {
         logger.info("До выполнения");
         Object result = joinPoint.proceed();
         logger.info("После выполнения");
+
+        return result;
     }
 }
