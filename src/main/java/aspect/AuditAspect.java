@@ -2,8 +2,10 @@ package aspect;
 
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.*;
+import org.springframework.core.annotation.Order;
 
 @Aspect
+@Order(3)
 public class AuditAspect {
     @Before("@annotation(annotation.Auditable)")
     public void beforeAudit() {
