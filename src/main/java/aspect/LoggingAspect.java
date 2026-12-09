@@ -10,12 +10,13 @@ import java.util.logging.Logger;
 public class LoggingAspect {
     private final Logger logger = Logger.getLogger("Logger");
 
-    @Around("execution(* service.OrderService.*(..))")
-    public Object log(ProceedingJoinPoint joinPoint) throws Throwable {
-        logger.info("До выполнения");
-        Object result = joinPoint.proceed();
-        logger.info("После выполнения");
-
-        return result;
-    }
+//    @Around("execution(* service.OrderService.*(..))")
+//    public Object log(ProceedingJoinPoint joinPoint) throws Throwable {
+//        logger.info(joinPoint.getSignature().getName() + " " + joinPoint.getArgs());
+//        logger.info("До выполнения");
+//        Object result = joinPoint.proceed();
+//        logger.info("После выполнения");
+//
+//        return result;
+//    }
 }
